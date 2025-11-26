@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Upside Down Wallet - Eleven's Cipher</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="flicker">
+                <h1>THE UPSIDE DOWN WALLET</h1>
+                <p class="subtitle">Eleven's Cipher</p>
+            </div>
+            <div class="date">November 6, 1983</div>
+        </header>
+
+        <!-- Story Section -->
+        <section class="story-section">
+            <div class="story-box">
+                <h2>🌀 The Portal Has Opened</h2>
+                <p>
+                    Eleven has opened a portal to the Upside Down, and Will Byers' secret wallet 
+                    containing crucial information about Hawkins Lab has been lost in the parallel dimension.
+                </p>
+                <p>
+                    The wallet's private key has been shattered into fragments and scattered across the blockchain, 
+                    encoded in Eleven's psychic messages. Joyce Byers used Christmas lights to communicate with Will 
+                    using Morse code. The blockchain contains similar patterns in transaction data.
+                </p>
+                <p class="warning">
+                    ⚠️ You must decode Eleven's messages, translate the Morse code patterns, use the alphabet wall 
+                    cipher, and apply a Caesar shift based on Eleven's birthday (011) to reconstruct the private key 
+                    and retrieve the flag before the Mind Flayer finds it.
+                </p>
+            </div>
+        </section>
+
+        <!-- Wallet Connection -->
+        <section class="wallet-section">
+            <div class="wallet-box">
+                <h2>🔌 Connect Your Wallet</h2>
+                <button id="connectWallet" class="btn-primary">Connect MetaMask</button>
+                <div id="walletInfo" class="wallet-info hidden">
+                    <p>Connected: <span id="walletAddress"></span></p>
+                    <p>Network: <span id="networkName"></span></p>
+                </div>
+                <div id="walletError" class="error-message hidden"></div>
+            </div>
+        </section>
+
+        <!-- Progress Tracker -->
+        <section class="progress-section">
+            <h2>🚪 Gates Progress</h2>
+            <div class="gates-container">
+                <div class="gate" id="gate0">
+                    <div class="gate-number">Gate 0</div>
+                    <div class="gate-status">🔒 Locked</div>
+                </div>
+                <div class="gate" id="gate1">
+                    <div class="gate-number">Gate 1</div>
+                    <div class="gate-status">🔒 Locked</div>
+                </div>
+                <div class="gate" id="gate2">
+                    <div class="gate-number">Gate 2</div>
+                    <div class="gate-status">🔒 Locked</div>
+                </div>
+                <div class="gate" id="gate3">
+                    <div class="gate-number">Gate 3</div>
+                    <div class="gate-status">🔒 Locked</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clues Section -->
+        <section class="clues-section">
+            <h2>📡 Eleven's Messages</h2>
+            <div class="clues-container">
+                <div class="clue-box">
+                    <h3>Message 0</h3>
+                    <div class="clue-data" id="clue0">Loading...</div>
+                    <button class="btn-secondary" onclick="decodeClue(0)">Decode Message</button>
+                    <div class="clue-decoded hidden" id="decoded0"></div>
+                </div>
+                
+                <div class="clue-box">
+                    <h3>Message 1</h3>
+                    <div class="clue-data" id="clue1">🔒 Unlock Gate 0 first</div>
+                    <button class="btn-secondary hidden" id="decodeBtn1" onclick="decodeClue(1)">Decode Message</button>
+                    <div class="clue-decoded hidden" id="decoded1"></div>
+                </div>
+                
+                <div class="clue-box">
+                    <h3>Message 2</h3>
+                    <div class="clue-data" id="clue2">🔒 Unlock Gate 1 first</div>
+                    <button class="btn-secondary hidden" id="decodeBtn2" onclick="decodeClue(2)">Decode Message</button>
+                    <div class="clue-decoded hidden" id="decoded2"></div>
+                </div>
+                
+                <div class="clue-box">
+                    <h3>Message 3</h3>
+                    <div class="clue-data" id="clue3">🔒 Unlock Gate 2 first</div>
+                    <button class="btn-secondary hidden" id="decodeBtn3" onclick="decodeClue(3)">Decode Message</button>
+                    <div class="clue-decoded hidden" id="decoded3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Christmas Lights Section -->
+        <section class="lights-section">
+            <h2>🎄 Christmas Lights (Morse Code)</h2>
+            <div class="lights-box">
+                <div id="christmasLights" class="lights-display">
+                    <button class="btn-secondary" id="loadLights">Load Christmas Lights</button>
+                </div>
+                <div class="morse-tools">
+                    <h3>Morse Code Decoder</h3>
+                    <p class="hint">0 = dot (.), 1 = dash (-)</p>
+                    <div id="morseDecoded" class="decoded-morse hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alphabet Wall Section -->
+        <section class="alphabet-section">
+            <h2>🔤 The Alphabet Wall</h2>
+            <div class="alphabet-box">
+                <button class="btn-secondary" id="loadAlphabet">Load Alphabet Wall</button>
+                <div id="alphabetWall" class="alphabet-display hidden"></div>
+                <p class="hint">Remember: The Upside Down reverses everything</p>
+            </div>
+        </section>
+
+        <!-- Gate Unlocking Section -->
+        <section class="unlock-section">
+            <h2>🔓 Unlock Gates</h2>
+            <div class="unlock-box">
+                <label for="gateNumber">Gate Number:</label>
+                <select id="gateNumber">
+                    <option value="0">Gate 0</option>
+                    <option value="1">Gate 1</option>
+                    <option value="2">Gate 2</option>
+                    <option value="3">Gate 3</option>
+                </select>
+                
+                <label for="solution">Solution:</label>
+                <input type="text" id="solution" placeholder="Enter decoded solution">
+                
+                <button class="btn-primary" id="unlockGate">Unlock Gate</button>
+                <div id="unlockResult" class="result-message hidden"></div>
+            </div>
+        </section>
+
+        <!-- Target Wallet Section -->
+        <section class="target-section hidden" id="targetSection">
+            <h2>🎯 Target Wallet Revealed!</h2>
+            <div class="target-box">
+                <p>You've unlocked all gates! The target wallet address is:</p>
+                <div id="targetWallet" class="target-address"></div>
+                <p class="hint">Import the reconstructed private key into MetaMask to access this wallet and find the flag!</p>
+            </div>
+        </section>
+
+        <!-- Flag Submission Section -->
+        <section class="flag-section">
+            <h2>🏁 Submit Flag</h2>
+            <div class="flag-box">
+                <input type="text" id="flagInput" placeholder="FLAG{...}">
+                <button class="btn-primary" id="submitFlag">Submit Flag</button>
+                <div id="flagResult" class="result-message hidden"></div>
+            </div>
+        </section>
+
+        <!-- Hints Section -->
+        <section class="hints-section">
+            <h2>💡 Hints</h2>
+            <div class="hints-box">
+                <details>
+                    <summary>Hint 1: Decoding Messages</summary>
+                    <p>The messages are hex encoded. Convert hex to ASCII to read them.</p>
+                </details>
+                <details>
+                    <summary>Hint 2: Christmas Lights</summary>
+                    <p>The lights pattern is Morse code. 0 = dot (.), 1 = dash (-). Look up a Morse code chart.</p>
+                </details>
+                <details>
+                    <summary>Hint 3: Alphabet Wall</summary>
+                    <p>The alphabet is reversed (A=Z, B=Y, etc.) because the Upside Down reverses everything.</p>
+                </details>
+                <details>
+                    <summary>Hint 4: Caesar Cipher</summary>
+                    <p>Eleven's number is 011. Use a Caesar cipher with shift 11.</p>
+                </details>
+                <details>
+                    <summary>Hint 5: Finding the Flag</summary>
+                    <p>Once you have the private key, import it into MetaMask. Check the wallet's transaction history and look at the input data of transactions.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Stranger Things Blockchain CTF Challenge</p>
+            <p>Created for Cyber Security & Blockchain Club</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+    <script src="config.js"></script>
+    <script src="utils.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

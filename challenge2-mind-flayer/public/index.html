@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking the Mind Flayer - Reentrancy Challenge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="shadow-particles" id="shadowParticles"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="pulse">
+                <h1>THE MIND FLAYER</h1>
+                <p class="subtitle">Breaking the Demogorgon Contract</p>
+            </div>
+            <div class="warning-badge">⚠️ REENTRANCY VULNERABILITY DETECTED</div>
+        </header>
+
+        <!-- Story Section -->
+        <section class="story-section">
+            <div class="story-box">
+                <h2>🧠 The Mind Flayer's Infection</h2>
+                <p>
+                    The Mind Flayer has infected Hawkins through a vulnerable smart contract. 
+                    Like in Season 3, there are multiple gates that must be closed in sequence to weaken it.
+                </p>
+                <p>
+                    The Russians discovered that the Mind Flayer's presence can be exploited through a 
+                    <strong>reentrancy flaw</strong> in the Upside Down's dimensional fabric.
+                </p>
+                <p class="warning">
+                    ⚠️ You must exploit the reentrancy vulnerability three times to close all gates, 
+                    decode the episode numbers to find character passwords, collect all fragments, 
+                    and defeat the Mind Flayer to claim the flag.
+                </p>
+            </div>
+        </section>
+
+        <!-- Wallet Connection -->
+        <section class="wallet-section">
+            <div class="wallet-box">
+                <h2>🔌 Connect Your Wallet</h2>
+                <button id="connectWallet" class="btn-primary">Connect MetaMask</button>
+                <div id="walletInfo" class="wallet-info hidden">
+                    <p>Connected: <span id="walletAddress"></span></p>
+                    <p>Network: <span id="networkName"></span></p>
+                    <p>Balance: <span id="walletBalance"></span> ETH</p>
+                </div>
+                <div id="walletError" class="error-message hidden"></div>
+            </div>
+        </section>
+
+        <!-- Progress Tracker -->
+        <section class="progress-section">
+            <h2>🚪 Gates Status</h2>
+            <div class="gates-container">
+                <div class="gate" id="gate0">
+                    <div class="gate-number">Gate 1</div>
+                    <div class="gate-status">🔒 Closed: 0</div>
+                </div>
+                <div class="gate" id="gate1">
+                    <div class="gate-number">Gate 2</div>
+                    <div class="gate-status">🔒 Closed: 0</div>
+                </div>
+                <div class="gate" id="gate2">
+                    <div class="gate-number">Gate 3</div>
+                    <div class="gate-status">🔒 Closed: 0</div>
+                </div>
+            </div>
+            <div class="mind-flayer-strength">
+                <h3>Mind Flayer Strength: <span id="strength">1000</span></h3>
+                <div class="strength-bar">
+                    <div class="strength-fill" id="strengthFill" style="width: 100%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contract Source Code -->
+        <section class="code-section">
+            <h2>📜 Contract Source Code</h2>
+            <div class="code-box">
+                <button class="btn-secondary" id="viewSource">View Vulnerable Contract</button>
+                <div id="sourceCode" class="source-display hidden">
+                    <pre><code>// VULNERABLE FUNCTION - Reentrancy Attack Vector
+function enterUpsideDown() public payable {
+    require(msg.value >= 0.01 ether, "Need energy");
+    
+    // ⚠️ VULNERABILITY: External call BEFORE state update!
+    (bool success, ) = msg.sender.call{value: msg.value}("");
+    require(success, "Portal unstable");
+    
+    // State update happens AFTER external call
+    gatesClosed[msg.sender]++;
+    inUpsideDown[msg.sender] = true;
+}</code></pre>
+                    <p class="hint">💡 The contract sends ETH back before updating state. This allows reentrancy!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Attack Contract Deployment -->
+        <section class="attack-section">
+            <h2>⚔️ Deploy Attack Contract</h2>
+            <div class="attack-box">
+                <p>Deploy your own attack contract to exploit the reentrancy vulnerability:</p>
+                <button class="btn-primary" id="deployAttack">Deploy Attack Contract</button>
+                <div id="attackContractInfo" class="attack-info hidden">
+                    <p>Attack Contract: <span id="attackAddress"></span></p>
+                    <button class="btn-secondary" id="executeAttack">Execute Reentrancy Attack</button>
+                </div>
+                <div id="attackResult" class="result-message hidden"></div>
+            </div>
+        </section>
+
+        <!-- Manual Exploit Interface -->
+        <section class="exploit-section">
+            <h2>🔧 Manual Exploit Interface</h2>
+            <div class="exploit-box">
+                <h3>Step 1: Exploit Reentrancy</h3>
+                <p>Call enterUpsideDown() to exploit the vulnerability (requires 0.01 ETH)</p>
+                <button class="btn-primary" id="enterUpsideDown">Enter Upside Down (0.01 ETH)</button>
+                <div id="exploitResult" class="result-message hidden"></div>
+            </div>
+        </section>
+
+        <!-- Fragment Collection -->
+        <section class="fragments-section">
+            <h2>🧩 Collect Fragments</h2>
+            <div class="fragments-container">
+                <div class="fragment-box">
+                    <h3>Fragment 0</h3>
+                    <p class="episode-hint">Episode: 010803</p>
+                    <input type="text" id="password0" placeholder="Character password">
+                    <button class="btn-secondary" onclick="closeGate(0)">Close Gate & Collect</button>
+                    <div id="fragment0" class="fragment-data hidden"></div>
+                </div>
+                
+                <div class="fragment-box">
+                    <h3>Fragment 1</h3>
+                    <p class="episode-hint">Episode: 020504</p>
+                    <input type="text" id="password1" placeholder="Character password">
+                    <button class="btn-secondary" onclick="closeGate(1)">Close Gate & Collect</button>
+                    <div id="fragment1" class="fragment-data hidden"></div>
+                </div>
+                
+                <div class="fragment-box">
+                    <h3>Fragment 2</h3>
+                    <p class="episode-hint">Episode: 030207</p>
+                    <input type="text" id="password2" placeholder="Character password">
+                    <button class="btn-secondary" onclick="closeGate(2)">Close Gate & Collect</button>
+                    <div id="fragment2" class="fragment-data hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Defeat Mind Flayer -->
+        <section class="defeat-section hidden" id="defeatSection">
+            <h2>⚡ Defeat the Mind Flayer</h2>
+            <div class="defeat-box">
+                <p>You've collected all fragments! Now defeat the Mind Flayer:</p>
+                <button class="btn-primary" id="defeatMindFlayer">Defeat Mind Flayer</button>
+                <div id="defeatResult" class="result-message hidden"></div>
+            </div>
+        </section>
+
+        <!-- Flag Submission -->
+        <section class="flag-section">
+            <h2>🏁 Submit Flag</h2>
+            <div class="flag-box">
+                <input type="text" id="flagInput" placeholder="FLAG{...}">
+                <button class="btn-primary" id="submitFlag">Submit Flag</button>
+                <div id="flagResult" class="result-message hidden"></div>
+            </div>
+        </section>
+
+        <!-- Hints Section -->
+        <section class="hints-section">
+            <h2>💡 Hints</h2>
+            <div class="hints-box">
+                <details>
+                    <summary>Hint 1: Understanding Reentrancy</summary>
+                    <p>The contract sends ETH back to you before updating the gatesClosed counter. Your contract's receive() function can call enterUpsideDown() again!</p>
+                </details>
+                <details>
+                    <summary>Hint 2: Episode Numbers</summary>
+                    <p>Episode format is SSEEММ (Season, Episode, Minutes). Example: 010803 = Season 1, Episode 8, 03 minutes. Look up which character appears at that timestamp!</p>
+                </details>
+                <details>
+                    <summary>Hint 3: Character Passwords</summary>
+                    <p>The passwords are main character names from Stranger Things: Eleven, Dustin, Hopper, Mike, Will, Lucas, Max, Joyce.</p>
+                </details>
+                <details>
+                    <summary>Hint 4: Attack Contract</summary>
+                    <p>Your attack contract needs a receive() function that calls enterUpsideDown() recursively, but limit it to 3 times to avoid running out of gas.</p>
+                </details>
+                <details>
+                    <summary>Hint 5: Fragment Order</summary>
+                    <p>When calling defeatMindFlayer(), provide fragments in chronological order by episode number (0, 1, 2).</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Stranger Things Blockchain CTF Challenge</p>
+            <p>Created for Cyber Security & Blockchain Club</p>
+            <p class="warning-text">⚠️ Educational purposes only - Never use reentrancy in production!</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+    <script src="config.js"></script>
+    <script src="utils.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
